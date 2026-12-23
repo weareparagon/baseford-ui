@@ -13,7 +13,7 @@ Source: [components/ui/copy-button.tsx](../components/ui/copy-button.tsx)
 ```tsx
 import { CopyButton } from "@/components/ui/copy-button";
 
-<CopyButton value="npx shadcn add @baseford/copy-button" />
+<CopyButton value="npx shadcn@latest add weareparagon/baseford-ui/copy-button" />
 
 // Resolve the value at press time, and say it your way.
 <CopyButton

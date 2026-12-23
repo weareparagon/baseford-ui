@@ -33,16 +33,16 @@
   --grid: rgba(255, 255, 255, 0.035);
 }
 [data-theme="light"] {
-  --page: #eceeec;
-  --frame: #f6f7f5;
-  --raised: #ffffff;
-  --hover: #eef0ee;
-  --line: #e0e3e0;
-  --line-2: #cfd3cf;
-  --fg: #0e1012;
-  --fg-2: #4c5157;
-  --fg-3: #7b8086;
-  --fg-4: #a9aeb3;
+  --page: #e2eaf4;
+  --frame: #e9eff7;
+  --raised: #f4f7fb;
+  --hover: #d7e0ee;
+  --line: #c6d1e2;
+  --line-2: #aebcd2;
+  --fg: #15181c;
+  --fg-2: #474e58;
+  --fg-3: #6f7782;
+  --fg-4: #a3aab4;
   --shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 12px 32px -14px rgba(0, 0, 0, 0.18);
   --overlay: rgba(14, 16, 18, 0.3);
   --danger: #cf3434;
@@ -55,9 +55,9 @@
   --info-soft: rgba(31, 99, 201, 0.09);
   --pop: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 0 0 1px rgba(0, 0, 0, 0.05), 0 16px 40px -14px rgba(0, 0, 0, 0.22);
   color-scheme: light;
-  --signal: #e2470e;
-  --signal-soft: rgba(226, 71, 14, 0.09);
-  --grid: rgba(0, 0, 0, 0.045);
+  --signal: #1645b1;
+  --signal-soft: rgba(22, 69, 177, 0.1);
+  --grid: rgba(22, 69, 177, 0.07);
 }
 
 @theme inline {
