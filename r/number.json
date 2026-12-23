@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number",
+  "type": "registry:lib",
+  "title": "number",
+  "description": "Formats a number in tabular digits.",
+  "files": [
+    {
+      "path": "lib/number.tsx",
+      "type": "registry:lib",
+      "content": "import type { HTMLAttributes, ReactNode } from \"react\";\n\n// Numbers in Baseford never roll, spin or count. A value changes in one frame,\n// set in tabular digits so its width holds. This keeps the NumberFlow prop\n// shape the components were written against, and ignores its timing props.\nexport type Format = Intl.NumberFormatOptions;\n\ntype Props = Omit<HTMLAttributes<HTMLSpanElement>, \"prefix\"> & {\n  value: number;\n  format?: Format;\n  locales?: Intl.LocalesArgument;\n  prefix?: string;\n  suffix?: string;\n  // Accepted for compatibility, unused.\n  animated?: boolean;\n  isolate?: boolean;\n  willChange?: boolean;\n  continuous?: unknown;\n  trend?: unknown;\n  digits?: unknown;\n  transformTiming?: unknown;\n  spinTiming?: unknown;\n  opacityTiming?: unknown;\n  respectMotionPreference?: boolean;\n  plugins?: unknown;\n  onAnimationsStart?: unknown;\n  onAnimationsFinish?: unknown;\n};\n\nexport function NumberFlow({ value, format, locales, prefix, suffix, className, style, animated: _a, isolate: _i, willChange: _w, continuous: _c, trend: _t, digits: _d, transformTiming: _tt, spinTiming: _st, opacityTiming: _ot, respectMotionPreference: _r, plugins: _p, onAnimationsStart: _os, onAnimationsFinish: _of, ...rest }: Props) {\n  const text = Number.isFinite(value) ? new Intl.NumberFormat(locales, format).format(value) : \"—\";\n  return (\n    <span {...rest} className={className} style={{ fontVariantNumeric: \"tabular-nums\", ...style }}>\n      {prefix}\n      {text}\n      {suffix}\n    </span>\n  );\n}\n\n/** Groups are a no-op: there is no shared animation to coordinate. */\nexport function NumberFlowGroup({ children }: { children: ReactNode }) {\n  return <>{children}</>;\n}\n\nexport default NumberFlow;\n"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "motion",
+  "type": "registry:lib",
+  "title": "motion",
+  "description": "Shared easings, springs and durations.",
+  "files": [
+    {
+      "path": "lib/motion.ts",
+      "type": "registry:lib",
+      "content": "// Motion tokens for Baseford. Components import these instead of writing\n// numbers inline, so the whole library shares one restrained feel. The CSS side lives in\n// globals.css as --ease-out-expo, --ease-in-out-quart and --ease-drawer.\n\nexport const ease = {\n  /** Entrances. Strong deceleration: the first 50ms carry the motion. */\n  out: [0.16, 1, 0.3, 1] as const,\n  /** Softer entrance for larger surfaces. */\n  outQuart: [0.25, 1, 0.5, 1] as const,\n  /** Things moving while on screen: indicators, reorders, resizes. */\n  inOut: [0.76, 0, 0.24, 1] as const,\n  /** Exits only. */\n  in: [0.4, 0, 1, 1] as const,\n  /** iOS-style sheets and drawers. */\n  drawer: [0.32, 0.72, 0, 1] as const,\n};\n\n// Baseford motion: feedback that confirms an action and stops. Springs are\n// critically damped (no overshoot, no bounce) and settle in about 150ms. The\n// names are kept so every component reads the same file.\nexport const spring = {\n  /** Indicators, chips, thumbs, small moves. */\n  snappy: { type: \"spring\", stiffness: 700, damping: 60, mass: 0.6 },\n  /** Panels and list reorder. */\n  soft: { type: \"spring\", stiffness: 520, damping: 52, mass: 0.7 },\n  /** Highlights that follow the pointer. */\n  follow: { type: \"spring\", stiffness: 800, damping: 64, mass: 0.5 },\n  /** Icon and label swaps. */\n  pop: { type: \"spring\", stiffness: 700, damping: 60, mass: 0.6 },\n  /** Sheets settling after a release. */\n  sheet: { type: \"spring\", stiffness: 520, damping: 52, mass: 0.8 },\n  /** Kept for compatibility; no overshoot in Baseford. */\n  bouncy: { type: \"spring\", stiffness: 700, damping: 60, mass: 0.6 },\n} as const;\n\n/** Seconds. Nothing that is not a surface entering exceeds 0.15. */\nexport const dur = {\n  press: 0.08,\n  hover: 0.1,\n  tooltip: 0.1,\n  menu: 0.12,\n  indicator: 0.14,\n  dialog: 0.16,\n  toast: 0.16,\n  page: 0.18,\n  reveal: 0.2,\n} as const;\n\nexport const stagger = { tight: 0, items: 0, words: 0, lines: 0 } as const;\n\n/** Small popups: a short fade with a 1% scale so the origin is readable. No blur. */\nexport const pop = {\n  initial: { opacity: 0, scale: 0.99 },\n  animate: { opacity: 1, scale: 1 },\n  exit: { opacity: 0, scale: 1, transition: { duration: 0.08 } },\n} as const;\n\n/** Content swap inside a fixed box: icons, labels. Opacity only. */\nexport const swap = {\n  initial: { opacity: 0 },\n  animate: { opacity: 1 },\n  exit: { opacity: 0 },\n} as const;\n"
+    }
+  ]
+}
